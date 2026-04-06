@@ -1,0 +1,50 @@
+# dbmigrator — Example migration configuration
+# Copy to migration.yaml and customize for your use case.
+
+source:
+  engine: postgresql          # postgresql | mysql | sqlite | mongodb | sqlserver | oracle
+  host: localhost
+  port: 5432
+  database: source_db
+  username: reader
+  password: ${DB_SOURCE_PASSWORD}  # Environment variable interpolation
+
+target:
+  engine: mysql
+  host: localhost
+  port: 3306
+  database: target_db
+  username: writer
+  password: ${DB_TARGET_PASSWORD}
+
+# Migration settings
+chunk_size: 10000             # Rows per batch
+max_concurrent_tables: 4      # Parallel table migrations
+drop_existing: false          # Drop target tables before migration
+create_tables: true           # Auto-create tables in target
+create_indexes: true          # Create indexes after data load
+create_foreign_keys: true     # Create FKs after data load
+on_error: stop                # stop | skip_table | skip_row
+log_level: INFO
+
+# Optional: only migrate specific tables
+# include_tables:
+#   - users
+#   - orders
+
+# Optional: skip specific tables
+# exclude_tables:
+#   - audit_log
+#   - sessions
+
+# Optional: table-level mappings and transformations
+# tables:
+#   - source_table: users
+#     target_table: app_users     # Rename table
+#     column_mappings:
+#       created_at: signup_date   # Rename column
+#     exclude_columns:
+#       - password_hash           # Skip sensitive columns
+#     on_conflict: upsert         # fail | skip | upsert
+#     conflict_columns: [id]
+#     where_filter: "created_at > '2024-01-01'"  # Partial migration

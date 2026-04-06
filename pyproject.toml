@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "dbmigrator"
+version = "0.1.0"
+description = "Self-migrating database connector adapter — any-to-any DB migration"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "structlog>=23.0",
+    "aiosqlite>=0.19",
+]
+
+[project.optional-dependencies]
+postgresql = ["asyncpg>=0.29"]
+mysql = ["aiomysql>=0.2"]
+mongodb = ["motor>=3.3"]
+sqlserver = ["aioodbc>=0.5"]
+oracle = ["oracledb>=2.0"]
+all = ["dbmigrator[postgresql,mysql,mongodb,sqlserver,oracle]"]
+dev = ["pytest>=7", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+dbmigrator = "dbmigrator.cli:cli"
+
+[project.entry-points."dbmigrator.adapters"]
+postgresql = "dbmigrator.adapters.postgresql.adapter:PostgresAdapter"
+mysql = "dbmigrator.adapters.mysql.adapter:MySQLAdapter"
+sqlite = "dbmigrator.adapters.sqlite.adapter:SQLiteAdapter"
+mongodb = "dbmigrator.adapters.mongodb.adapter:MongoAdapter"
+sqlserver = "dbmigrator.adapters.sqlserver.adapter:SQLServerAdapter"
+oracle = "dbmigrator.adapters.oracle.adapter:OracleAdapter"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
